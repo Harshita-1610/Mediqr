@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+    padding: 25px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.header {
+    background: #2563eb;
+    color: white;
+    padding: 25px;
+    border-radius: 15px 15px 0 0;
+}
+
+.header h1 {
+    margin-bottom: 6px;
+}
+
+.header p {
+    opacity: 0.9;
+}
+
+.patient-card {
+    background: white;
+    padding: 25px;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.patient-card h2 {
+    margin-bottom: 20px;
+    color: #2563eb;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.info-row strong {
+    color: #555;
+}
+
+.info-row span {
+    text-align: right;
+    font-weight: 500;
+}
+
+.status {
+    color: green;
+    font-weight: bold;
+}
+
+.message {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        margin: 10px auto;
+    }
+
+    .header {
+        padding: 20px;
+    }
+
+    .patient-card {
+        padding: 20px;
+    }
+
+    .info-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .info-row span {
+        text-align: left;
+    }
+}

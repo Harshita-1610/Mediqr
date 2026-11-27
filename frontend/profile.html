@@ -9,12 +9,11 @@
 
     <title>Patient Profile | MediQR</title>
 
-    <link rel="stylesheet" href="../assets/css/profile.css">
+    
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="profile.css">
 
 </head>
 
@@ -85,91 +84,142 @@
 
             <h1>Patient Profile</h1>
 
-            <button>Edit Profile</button>
+            <button id="editProfileBtn">Edit Profile</button>
 
         </div>
 
         <!-- Profile Card -->
 
-        <div class="profile-card">
+       <div class="profile-card">
 
-            <img src="https://i.pravatar.cc/180" alt="Profile">
+    <img id="profilePhoto" alt="Profile"
+         style="display:none; width:180px; height:180px;
+         border-radius:50%; object-fit:cover;">
 
-            <h2>Patient Name</h2>
+    <br>
 
-            <p>Patient ID : MQ100245</p>
+    <label for="photoInput" class="photo-upload-btn">
+        Change Profile Photo
+    </label>
 
-            <span class="status">🟢 Active</span>
+    <input type="file" id="photoInput" accept="image/*"
+           style="display:none;">
 
-        </div>
+    <h2 id="profileName">Patient Name</h2>
+
+    <p>Patient ID : <span id="profilePatientCode">---</span></p>
+
+    <span class="status" id="profileStatus">🟢 Active</span>
+
+</div>
 
         <!-- Information -->
 
-        <div class="info-grid">
+       <div class="info-grid">
 
-            <div class="info-card">
+    <div class="info-card">
 
-                <h3>Personal Information</h3>
+        <h3>Personal Information</h3>
 
-                <p><strong>Full Name :</strong> Patient Name</p>
+        <p><strong>Full Name :</strong> <span id="fullName">---</span></p>
 
-                <p><strong>Date of Birth :</strong> --/--/----</p>
+        <p><strong>Date of Birth :</strong> <span id="dateOfBirth">---</span></p>
 
-                <p><strong>Gender :</strong> --</p>
+        <p><strong>Gender :</strong> <span id="gender">---</span></p>
 
-                <p><strong>Phone :</strong> +91 XXXXXXXXXX</p>
+        <p><strong>Phone :</strong> <span id="phone">---</span></p>
 
-                <p><strong>Email :</strong> patient@email.com</p>
+        <p><strong>Email :</strong> <span id="email">---</span></p>
 
-            </div>
+    </div>
 
-            <div class="info-card">
 
-                <h3>Medical Information</h3>
+    <div class="info-card">
 
-                <p><strong>Blood Group :</strong> --</p>
+        <h3>Medical Information</h3>
 
-                <p><strong>Height :</strong> -- cm</p>
+        <p><strong>Blood Group :</strong> <span id="bloodGroup">---</span></p>
 
-                <p><strong>Weight :</strong> -- kg</p>
+        <p><strong>Height :</strong> <span id="height">---</span> cm</p>
 
-                <p><strong>Allergies :</strong> None</p>
+        <p><strong>Weight :</strong> <span id="weight">---</span> kg</p>
 
-                <p><strong>Chronic Disease :</strong> None</p>
+        <p><strong>Allergies :</strong> <span id="allergies">---</span></p>
 
-            </div>
+        <p><strong>Chronic Disease :</strong> <span id="chronicDisease">---</span></p>
 
-            <div class="info-card">
+    </div>
 
-                <h3>Emergency Contact</h3>
 
-                <p><strong>Name :</strong> --</p>
+    <div class="info-card">
 
-                <p><strong>Relation :</strong> --</p>
+        <h3>Emergency Contact</h3>
 
-                <p><strong>Phone :</strong> +91 XXXXXXXXXX</p>
+        <p><strong>Name :</strong> <span id="emergencyName">---</span></p>
 
-            </div>
+        <p><strong>Relation :</strong> <span id="emergencyRelation">---</span></p>
 
-            <div class="info-card">
+        <p><strong>Phone :</strong> <span id="emergencyPhone">---</span></p>
 
-                <h3>Address</h3>
+    </div>
 
-                <p><strong>State :</strong> --</p>
 
-                <p><strong>City :</strong> --</p>
+    <div class="info-card">
 
-                <p><strong>Address :</strong> --</p>
+        <h3>Address</h3>
 
-            </div>
+        <p><strong>State :</strong> <span id="state">---</span></p>
 
+        <p><strong>City :</strong> <span id="city">---</span></p>
+
+        <p><strong>Address :</strong> <span id="address">---</span></p>
+
+    </div>
+
+</div>
+
+
+
+      <!-- Edit Profile Modal -->
+<div id="editProfileModal" class="modal">
+    <div class="modal-content">
+
+        <h2>Edit Profile</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="editName">
+
+        <label>Phone</label>
+        <input type="text" id="editPhone">
+
+        <label>Email</label>
+        <input type="email" id="editEmail">
+
+        <label>Height (cm)</label>
+        <input type="number" id="editHeight">
+
+        <label>Weight (kg)</label>
+        <input type="number" id="editWeight">
+
+        <label>Allergies</label>
+        <input type="text" id="editAllergies">
+
+        <label>Address</label>
+        <textarea id="editAddress"></textarea>
+
+        <div class="modal-buttons">
+            <button id="saveProfileBtn">Save Changes</button>
+            <button id="cancelEditBtn">Cancel</button>
         </div>
+
+    </div>
+</div>
 
     </main>
 
 </div>
 
-<script src="../assets/js/profile.js"></script>
+<script src="profile.js"></script>
 
 </body>
 

@@ -8,7 +8,7 @@
 
 <title>MediQR | My QR</title>
 
-<link rel="stylesheet" href="../assets/css/qr.css">
+<link rel="stylesheet" href="qr.css">
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -90,25 +90,34 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 <div class="patient-info">
 
-<h2 id="patientName">Harshita Shah</h2>
+    <h2 id="patientName">Loading...</h2>
 
-<p><strong>Patient ID :</strong> MQ2026001</p>
+    <p>
+        <strong>Patient ID :</strong>
+        <span id="patientId">Loading...</span>
+    </p>
 
-<p><strong>Blood Group :</strong> B+</p>
+    <p>
+        <strong>Blood Group :</strong>
+        <span id="bloodGroup">Loading...</span>
+    </p>
 
-<p><strong>Emergency Contact :</strong> +91 9876543210</p>
+    <p>
+        <strong>Emergency Contact :</strong>
+        <span id="emergencyContact">Loading...</span>
+    </p>
 
-<p><strong>Generated :</strong> 21 July 2026</p>
+    <p>
+        <strong>Generated :</strong>
+        <span id="generatedDate">Loading...</span>
+    </p>
 
-<p><strong>Status :</strong>
-
-<span class="status">
-
-Active
-
-</span>
-
-</p>
+    <p>
+        <strong>Status :</strong>
+        <span class="status" id="patientStatus">
+            Loading...
+        </span>
+    </p>
 
 </div>
 
@@ -184,7 +193,7 @@ Scan Instructions
 
 </div>
 
-<script src="../assets/js/qr.js"></script>
+<script src="qr.js"></script>
 
 </body>
 

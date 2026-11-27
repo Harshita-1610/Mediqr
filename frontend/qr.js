@@ -1,62 +1,294 @@
-// ====================================
-// MediQR QR Page
-// ====================================
+document.addEventListener("DOMContentLoaded", () => {
 
-document.addEventListener("DOMContentLoaded",()=>{
+    const patientCode = localStorage.getItem("patient_code");
 
-const patientID="MQ2026001";
+    if (!patientCode) {
+        alert("Patient login information not found.");
+        window.location.href = "login.html";
+        return;
+    }
 
-// Download QR
-document.getElementById("downloadBtn")
-.addEventListener("click",()=>{
-
-alert("QR Download will work after backend integration.");
+    loadQRProfile(patientCode);
 
 });
 
-// Print
 
-document.getElementById("printBtn")
-.addEventListener("click",()=>{
+// ============================================================
+// LOAD PATIENT + QR INFORMATION
+// ============================================================
 
-window.print();
+async function loadQRProfile(patientCode) {
 
-});
+    try {
 
-// Share
+        // ====================================================
+        // 1. Get patient information from backend
+        // ====================================================
 
-document.getElementById("shareBtn")
-.addEventListener("click",()=>{
+        const profileResponse = await fetch(
+            `/api/profile?patient_code=${encodeURIComponent(patientCode)}`
+        );
 
-if(navigator.share){
+        const profileData = await profileResponse.json();
 
-navigator.share({
+        if (!profileData.success) {
 
-title:"My MediQR",
+            alert(
+                profileData.message ||
+                "Unable to load patient information."
+            );
 
-text:"My Medical QR",
+            return;
+        }
 
-url:window.location.href
+        const patient = profileData.patient;
 
-});
 
-}else{
+        // ====================================================
+        // 2. Display patient information
+        // ====================================================
 
-alert("Sharing is not supported on this browser.");
+        document.getElementById("patientName").textContent =
+            patient.name;
+
+        document.getElementById("patientId").textContent =
+            patient.patient_id;
+
+        document.getElementById("bloodGroup").textContent =
+            patient.blood_group;
+
+        document.getElementById("emergencyContact").textContent =
+            patient.emergency_phone;
+
+        document.getElementById("patientStatus").textContent =
+            patient.status;
+
+
+        // ====================================================
+        // 3. Get QR information from backend
+        // ====================================================
+
+        const qrResponse = await fetch(
+            `/api/qr?patient_code=${encodeURIComponent(patientCode)}`
+        );
+
+        const qrData = await qrResponse.json();
+
+        if (!qrData.success) {
+
+            alert(
+                qrData.message ||
+                "Unable to load QR information."
+            );
+
+            return;
+        }
+
+        const qr = qrData.qr;
+
+
+        // ====================================================
+        // 4. Display QR database information
+        // ====================================================
+
+        document.getElementById("generatedDate").textContent =
+            qr.generated_at;
+
+        document.getElementById("patientStatus").textContent =
+            qr.status;
+
+
+        // ====================================================
+        // 5. Generate QR image
+        // ====================================================
+
+        const qrImage =
+            document.getElementById("qrImage");
+
+const scanUrl =
+    `http://10.72.184.50:5000/scan-qr.html?qr_data=${encodeURIComponent(qr.qr_data)}`;
+
+qrImage.src =
+    `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(scanUrl)}`;
+
+    } catch (error) {
+
+        console.error("QR API Error:", error);
+
+        alert(
+            "Unable to connect to MediQR backend."
+        );
+
+    }
 
 }
 
-});
 
-// Copy Patient ID
+// ============================================================
+// COPY PATIENT ID
+// ============================================================
 
-document.getElementById("copyBtn")
-.addEventListener("click",()=>{
+const copyBtn = document.getElementById("copyBtn");
 
-navigator.clipboard.writeText(patientID);
+if (copyBtn) {
 
-alert("Patient ID copied successfully!");
+    copyBtn.addEventListener("click", async () => {
 
-});
+        const patientId =
+            document.getElementById("patientId").textContent;
 
-});
+        try {
+
+            await navigator.clipboard.writeText(patientId);
+
+            alert("Patient ID copied successfully!");
+
+        } catch (error) {
+
+            console.error("Copy Error:", error);
+
+            alert("Unable to copy Patient ID.");
+
+        }
+
+    });
+
+}
+
+
+// ============================================================
+// PRINT QR
+// ============================================================
+
+const printBtn = document.getElementById("printBtn");
+
+if (printBtn) {
+
+    printBtn.addEventListener("click", () => {
+
+        window.print();
+
+    });
+
+}
+
+
+// ============================================================
+// SHARE PATIENT ID
+// ============================================================
+
+const shareBtn = document.getElementById("shareBtn");
+
+if (shareBtn) {
+
+    shareBtn.addEventListener("click", async () => {
+
+        const patientId =
+            document.getElementById("patientId").textContent;
+
+        const shareData = {
+
+            title: "MediQR Medical Record",
+
+            text:
+                `My MediQR Patient ID is ${patientId}`
+
+        };
+
+
+        try {
+
+            if (navigator.share) {
+
+                await navigator.share(shareData);
+
+            } else {
+
+                alert(
+                    "Sharing is not supported on this browser."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.log("Share cancelled.");
+
+        }
+
+    });
+
+}
+
+
+// ============================================================
+// DOWNLOAD QR IMAGE
+// ============================================================
+
+const downloadBtn = document.getElementById("downloadBtn");
+
+if (downloadBtn) {
+
+    downloadBtn.addEventListener("click", async () => {
+
+        const qrImage =
+            document.getElementById("qrImage");
+
+        try {
+
+            const response =
+                await fetch(qrImage.src);
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to fetch QR image."
+                );
+
+            }
+
+            const blob =
+                await response.blob();
+
+            const url =
+                URL.createObjectURL(blob);
+
+
+            const patientId =
+                document.getElementById("patientId").textContent;
+
+
+            const link =
+                document.createElement("a");
+
+            link.href = url;
+
+            link.download =
+                `MediQR_${patientId}.png`;
+
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            document.body.removeChild(link);
+
+            URL.revokeObjectURL(url);
+
+
+        } catch (error) {
+
+            console.error(
+                "QR Download Error:",
+                error
+            );
+
+            alert(
+                "Unable to download QR code."
+            );
+
+        }
+
+    });
+
+}

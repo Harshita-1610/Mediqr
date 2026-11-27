@@ -5,12 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediQR Dashboard</title>
 
-    <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="dashboard.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+      <link rel="stylesheet" href="dashboard.css">
 </head>
 
 <body>
@@ -47,7 +46,7 @@
             </li>
 
 
-            <li onclick="window.location.href=' prescriptions.html'">
+            <li onclick="window.location.href='prescriptions.html'">
                 <i class="fa-solid fa-pills"></i>
                 Prescriptions
             </li>
@@ -89,15 +88,14 @@
 
             </div>
 
-            <div class="top-right">
+           <<div class="top-right">
+    <i class="fa-solid fa-bell"></i>
 
-                <i class="fa-solid fa-bell"></i>
-
-                <img src="https://i.pravatar.cc/45">
-
-                <span>Harshita</span>
-
-            </div>
+    <div class="profile-link" onclick="window.location.href='profile.html'">
+        <img id="dashboardProfilePhoto" alt="Profile Photo">
+        <span id="patientName">Aditi Zambre</span>
+    </div>
+</div>
 
         </header>
 
@@ -119,9 +117,8 @@
 
                 <i class="fa-solid fa-user-doctor"></i>
 
-                <h2>15</h2>
-
-                <p>Total Visits</p>
+<h2 id="totalVisits">0</h2>
+<p>Total Visits</p>
 
             </div>
 
@@ -129,7 +126,7 @@
 
                 <i class="fa-solid fa-file-medical"></i>
 
-                <h2>24</h2>
+               <h2 id="totalReports">0</h2>
 
                 <p>Reports</p>
 
@@ -139,21 +136,18 @@
 
                 <i class="fa-solid fa-pills"></i>
 
-                <h2>08</h2>
+                <h2 id="totalMedicines">0</h2>
 
                 <p>Medicines</p>
 
             </div>
 
-            <div class="card">
-
-                <i class="fa-solid fa-heart-pulse"></i>
-
-                <h2>92%</h2>
-
-                <p>Health Score</p>
-
-            </div>
+           <div class="card">
+    <i class="fa-solid fa-heart-pulse"></i>
+    <h2 id="healthScore">--</h2>
+    <p>Health Score</p>
+    <small id="healthScoreMessage">Calculating...</small>
+</div>
 
         </section>
 
@@ -162,32 +156,30 @@
         <section class="middle">
 
             <div class="timeline">
+    <h3>Medical Timeline</h3>
 
-                <h3>Medical Timeline</h3>
+    <ul id="medicalTimeline">
+        <li>Loading...</li>
+    </ul>
+</div>
 
-                <ul>
+           <div class="qr">
+    <h3>Your MediQR</h3>
 
-                    <li>✔ General Checkup</li>
+    <img
+        id="patientQR"
+        src=""
+        alt="Patient MediQR Code"
+        width="180"
+        height="180"
+    >
 
-                    <li>✔ Blood Test</li>
+    <p id="qrMessage">Generating your QR code...</p>
 
-                    <li>✔ Diabetes Screening</li>
-
-                    <li>✔ Vaccination</li>
-
-                </ul>
-
-            </div>
-
-            <div class="qr">
-
-                <h3>Your MediQR</h3>
-
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=MediQR">
-
-                <button>Download QR</button>
-
-            </div>
+    <button type="button" id="downloadQR">
+        Download QR
+    </button>
+</div>
 
         </section>
         <!-- ================= Analytics Section ================= -->
@@ -196,95 +188,251 @@
 
     <!-- Health Summary -->
 
-    <div class="health-summary">
+   <div class="health-summary">
 
-        <h3>Health Summary</h3>
+    <h3>Health Summary</h3>
 
-        <div class="summary-box">
+    <div class="summary-box">
 
-            <div class="item">
-                ❤️
-                <h2>78 BPM</h2>
-                <p>Heart Rate</p>
-            </div>
+        <div class="item">
+            ❤️
+            <h2 id="heartRate">--</h2>
+            <p>Heart Rate</p>
+        </div>
 
-            <div class="item">
-                🩸
-                <h2>120/80</h2>
-                <p>Blood Pressure</p>
-            </div>
+        <div class="item">
+            🩸
+            <h2 id="bloodPressure">--</h2>
+            <p>Blood Pressure</p>
+        </div>
 
-            <div class="item">
-                🌡️
-                <h2>98.6°F</h2>
-                <p>Temperature</p>
-            </div>
+        <div class="item">
+            🌡️
+            <h2 id="temperature">--</h2>
+            <p>Temperature</p>
+        </div>
 
-            <div class="item">
-                🫁
-                <h2>98%</h2>
-                <p>Oxygen</p>
-            </div>
-
+        <div class="item">
+            🫁
+            <h2 id="oxygen">--</h2>
+            <p>Oxygen</p>
         </div>
 
     </div>
 
+</div>
 </section>
 
 <!-- ================= Reports ================= -->
 
 <section class="reports">
+    <h3>Recent Medical Reports</h3>
 
-<h3>Recent Medical Reports</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Report</th>
+                <th>Doctor</th>
+                <th>Status</th>
+            </tr>
+        </thead>
 
-<table>
-
-<tr>
-
-<th>Date</th>
-<th>Report</th>
-<th>Doctor</th>
-<th>Status</th>
-
-</tr>
-
-<tr>
-
-<td>20 Jul</td>
-<td>Blood Test</td>
-<td>Dr. Amit</td>
-<td><span class="success">Completed</span></td>
-
-</tr>
-
-<tr>
-
-<td>10 Jul</td>
-<td>X-Ray</td>
-<td>Dr. Priya</td>
-<td><span class="success">Completed</span></td>
-
-</tr>
-
-<tr>
-
-<td>02 Jul</td>
-<td>ECG</td>
-<td>Dr. Rahul</td>
-<td><span class="pending">Pending</span></td>
-
-</tr>
-
-</table>
-
+        <tbody id="recentReports">
+            <tr>
+                <td colspan="4">Loading reports...</td>
+            </tr>
+        </tbody>
+    </table>
 </section>
-
     </main>
 
 </div>
 
-<script src="../assets/js/dashboard.js"></script>
+<script>
+const patientCode = localStorage.getItem("patient_code");
 
+if (!patientCode) {
+    window.location.href = "login.html";
+} else {
+    // Patient name
+    const patientName = localStorage.getItem("patient_name");
+    if (patientName) {
+        document.getElementById("patientName").textContent = patientName;
+    }
+
+    // 1. Dashboard statistics and Medical Timeline
+    fetch(`/api/dashboard-stats?patient_code=${encodeURIComponent(patientCode)}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Unable to fetch dashboard statistics");
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (!data.success) {
+                throw new Error(data.message || "Dashboard data unavailable");
+            }
+
+            document.getElementById("totalVisits").textContent =
+                data.total_visits ?? 0;
+
+            document.getElementById("totalReports").textContent =
+                data.total_reports ?? 0;
+
+            document.getElementById("totalMedicines").textContent =
+                data.total_medicines ?? 0;
+
+            const scoreElement = document.getElementById("healthScore");
+            const scoreMessage = document.getElementById("healthScoreMessage");
+
+            if (data.health_score !== undefined && data.health_score !== null) {
+                scoreElement.textContent = data.health_score + "%";
+                scoreMessage.textContent = "Record completeness estimate";
+            } else {
+                scoreElement.textContent = "--";
+                scoreMessage.textContent = "Score not configured";
+            }
+
+            // Medical Timeline
+            const timeline = document.getElementById("medicalTimeline");
+            timeline.innerHTML = "";
+
+            if (data.medical_records && data.medical_records.length > 0) {
+                data.medical_records.forEach(record => {
+                    const li = document.createElement("li");
+                    li.textContent = record;
+                    timeline.appendChild(li);
+                });
+            } else {
+                timeline.innerHTML = "<li>No medical records found</li>";
+            }
+        })
+        .catch(error => {
+            console.error("Dashboard Stats Error:", error);
+
+            document.getElementById("healthScoreMessage").textContent =
+                "Unable to load score";
+
+            document.getElementById("medicalTimeline").innerHTML =
+                "<li>Unable to load medical timeline</li>";
+        });
+
+    // 2. Recent Medical Reports
+    fetch(`/api/recent-reports?patient_code=${encodeURIComponent(patientCode)}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Unable to fetch reports");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const tbody = document.getElementById("recentReports");
+            tbody.innerHTML = "";
+
+            if (!data.success || !data.reports || data.reports.length === 0) {
+                tbody.innerHTML =
+                    '<tr><td colspan="4">No medical reports found</td></tr>';
+                return;
+            }
+
+            data.reports.forEach(report => {
+                const tr = document.createElement("tr");
+
+                const dateTd = document.createElement("td");
+                dateTd.textContent = report.date || "Date unavailable";
+
+                const nameTd = document.createElement("td");
+                nameTd.textContent = report.report_name || "Unnamed report";
+
+                const doctorTd = document.createElement("td");
+                doctorTd.textContent = report.doctor_name || "Not available";
+
+                const statusTd = document.createElement("td");
+                const statusBadge = document.createElement("span");
+                statusBadge.className = "report-status";
+                statusBadge.textContent = report.status || "Not available";
+                statusTd.appendChild(statusBadge);
+
+                tr.append(dateTd, nameTd, doctorTd, statusTd);
+                tbody.appendChild(tr);
+            });
+        })
+        .catch(error => {
+            console.error("Recent Reports Error:", error);
+            document.getElementById("recentReports").innerHTML =
+                '<tr><td colspan="4">Unable to load reports</td></tr>';
+        });
+
+    // 3. Patient QR generation
+    const qrImage = document.getElementById("patientQR");
+    const qrMessage = document.getElementById("qrMessage");
+
+    const scanUrl =
+        `http://10.72.184.50:5000/scan-qr.html?qr_data=${encodeURIComponent(patientCode)}`;
+
+    qrImage.src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(scanUrl)}`;
+
+    qrImage.onload = () => {
+        qrMessage.textContent = "QR code generated";
+    };
+
+    qrImage.onerror = () => {
+        qrMessage.textContent = "Unable to generate QR code";
+    };
+
+    // 4. Download QR
+    document.getElementById("downloadQR").addEventListener("click", async () => {
+        try {
+            const response = await fetch(qrImage.src);
+
+            if (!response.ok) {
+                throw new Error("QR download failed");
+            }
+
+            const blob = await response.blob();
+            const downloadUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = downloadUrl;
+            link.download = "MediQR.png";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(downloadUrl);
+            qrMessage.textContent = "QR code downloaded";
+        } catch (error) {
+            console.error("QR Download Error:", error);
+            qrMessage.textContent = "Download failed. Try opening QR image in a new tab.";
+        }
+    });
+}
+
+// 5. Logout
+function logout() {
+    if (!confirm("Are you sure you want to logout?")) {
+        return;
+    }
+
+    localStorage.removeItem("patient_code");
+    localStorage.removeItem("patient_name");
+    localStorage.removeItem("patient_email");
+
+    window.location.href = "login.html";
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const savedPhoto = localStorage.getItem("profilePhoto");
+    const dashboardPhoto = document.getElementById("dashboardProfilePhoto");
+
+    if (savedPhoto && dashboardPhoto) {
+        dashboardPhoto.src = savedPhoto;
+        dashboardPhoto.style.display = "block";
+    }
+});
+</script>
 </body>
 </html>

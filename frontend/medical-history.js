@@ -18,13 +18,9 @@ function escapeHTML(str) {
    ===================================================== */
 
 async function loadMedicalHistory() {
-
-    const tableBody =
-        document.querySelector("#medicalTable tbody");
-
+    const tableBody = document.querySelector("#medicalTable tbody");
     if (!tableBody) return;
 
-    // Clear hardcoded rows and show loading state
     tableBody.innerHTML = `
         <tr>
             <td colspan="6" style="text-align:center; padding:30px; color:#64748b;">
@@ -34,7 +30,6 @@ async function loadMedicalHistory() {
         </tr>
     `;
 
-    // Get patient_code from query parameter or localStorage, default to MQ2026001
     const urlParams = new URLSearchParams(window.location.search);
     const patientCode =
         urlParams.get("patient_code") ||
@@ -42,15 +37,13 @@ async function loadMedicalHistory() {
         "MQ2026001";
 
     try {
-
         const response = await fetch(
             `/api/medical-history?patient_code=${encodeURIComponent(patientCode)}`
         );
 
         const data = await response.json();
 
-        if (!data.success) {
-
+        if (!response.ok || !data.success) {
             tableBody.innerHTML = `
                 <tr>
                     <td colspan="6" style="text-align:center; padding:30px; color:#dc2626;">
@@ -58,26 +51,19 @@ async function loadMedicalHistory() {
                     </td>
                 </tr>
             `;
-
             return;
-
         }
 
-        // Update top-right patient name if returned
+        // Update patient name in the page header
         if (data.patient_name) {
-
-            const userNameSpan =
-                document.querySelector(".top-right span");
-
+            const userNameSpan = document.querySelector(".top-right span");
             if (userNameSpan) {
                 userNameSpan.textContent = data.patient_name;
             }
-
         }
 
-        // If no records found
+        // Display message when no records exist
         if (!data.records || data.records.length === 0) {
-
             tableBody.innerHTML = `
                 <tr>
                     <td colspan="6" style="text-align:center; padding:35px; color:#64748b;">
@@ -85,53 +71,57 @@ async function loadMedicalHistory() {
                     </td>
                 </tr>
             `;
-
             return;
-
         }
 
-        // Render records dynamically
+        // Render medical records
         tableBody.innerHTML = "";
 
         data.records.forEach(function (record) {
-
             const row = document.createElement("tr");
 
             // Report column
             let reportCellHTML = "";
 
-            if (record.report && record.report.report_name) {
-
-                const repName = escapeHTML(record.report.report_name);
+            if (record.report) {
+                const repName = escapeHTML(record.report);
+                const repDate = escapeHTML(record.report_date || record.date || "");
+                const docName = escapeHTML(record.doctor_name || "");
+                const hospName = escapeHTML(record.hospital_name || "");
+                const patientName = escapeHTML(data.patient_name || "");
 
                 reportCellHTML = `
                     <button
                         class="view-btn"
-                        onclick="viewReport('${repName}')">
+                        onclick="viewReport(
+                            '${repName}',
+                            '${repDate}',
+                            '${docName}',
+                            '${hospName}',
+                            '${patientName}'
+                        )">
                         <i class="fa-solid fa-file-medical"></i>
                         View
                     </button>
                 `;
-
             } else {
-
                 reportCellHTML = `
                     <button
                         class="add-small-btn"
-                        onclick="openReportModal()">
+                        onclick="openReportModal(${Number(record.record_id)})">
                         <i class="fa-solid fa-plus"></i>
                         Add Report
                     </button>
                 `;
-
             }
 
             // Prescription column
             let prescCellHTML = "";
 
             if (record.prescription) {
-
-                const prescTitle = escapeHTML(`Prescription - ${record.date || "Record"}`);
+                const prescTitle = escapeHTML(
+                    `Prescription - ${record.date || "Record"}`
+                );
                 const docName = escapeHTML(record.doctor_name || "Doctor");
                 const hospName = escapeHTML(record.hospital_name || "City Hospital");
                 const diag = escapeHTML(record.diagnosis || "General Checkup");
@@ -140,16 +130,21 @@ async function loadMedicalHistory() {
                 prescCellHTML = `
                     <button
                         class="view-btn prescription-btn"
-                        onclick="viewPrescription('${prescTitle}', '${docName}', '${hospName}', '${diag}', '${pDate}')">
+                        onclick="viewPrescription(
+                            '${prescTitle}',
+                            '${docName}',
+                            '${hospName}',
+                            '${diag}',
+                            '${pDate}'
+                        )">
                         <i class="fa-solid fa-pills"></i>
                         View
                     </button>
                 `;
-
             } else {
-
-                prescCellHTML = `<span style="color:#94a3b8; font-weight:500;">—</span>`;
-
+                prescCellHTML = `
+                    <span style="color:#94a3b8; font-weight:500;">—</span>
+                `;
             }
 
             row.innerHTML = `
@@ -162,11 +157,9 @@ async function loadMedicalHistory() {
             `;
 
             tableBody.appendChild(row);
-
         });
 
     } catch (error) {
-
         console.error("Error loading medical history:", error);
 
         tableBody.innerHTML = `
@@ -176,11 +169,8 @@ async function loadMedicalHistory() {
                 </td>
             </tr>
         `;
-
     }
-
 }
-
 document.addEventListener("DOMContentLoaded", function () {
     loadMedicalHistory();
 });
@@ -190,7 +180,9 @@ document.addEventListener("DOMContentLoaded", function () {
    ADD REPORT MODAL
    ===================================================== */
 
-function openReportModal(){
+function openReportModal(recordId) {
+
+    window.selectedRecordId = recordId;
 
     const modal = document.getElementById("reportModal");
 
@@ -221,7 +213,7 @@ const reportForm = document.getElementById("reportForm");
 
 if(reportForm){
 
-    reportForm.addEventListener("submit", function(event){
+    reportForm.addEventListener("submit", async function(event){
 
         event.preventDefault();
 
@@ -258,12 +250,53 @@ if(reportForm){
 
         }
 
-        alert("Medical report uploaded successfully!");
+        const urlParams = new URLSearchParams(window.location.search);
 
-        closeReportModal();
+const patientCode =
+    urlParams.get("patient_code") ||
+    localStorage.getItem("patient_code") ||
+    "MQ2026001";
 
-        reportForm.reset();
+       const formData = new FormData();
 
+formData.append("report", reportFile);
+formData.append("report_name", reportName);
+formData.append("report_date", reportDate);
+formData.append("record_id", window.selectedRecordId);
+formData.append("patient_code", patientCode);
+
+try {
+
+    const response = await fetch("/api/upload-report", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+   if (data.success) {
+
+    alert("Medical report uploaded successfully!");
+
+    closeReportModal();
+
+    reportForm.reset();
+
+    loadMedicalHistory();
+
+} else {
+
+        alert(data.message);
+
+    }
+
+} catch (error) {
+
+    console.error("Upload error:", error);
+
+    alert("Unable to upload medical report.");
+
+}
     });
 
 }
@@ -274,28 +307,29 @@ if(reportForm){
    VIEW REPORT
    ===================================================== */
 
-function viewReport(reportName){
+function viewReport(reportName, reportDate, doctorName, hospitalName, patientName) {
 
-    const modal =
-        document.getElementById("reportViewModal");
+    const modal = document.getElementById("reportViewModal");
 
-    const reportTitle =
-        document.getElementById("displayReportName");
+    document.getElementById("displayReportName").innerText =
+        reportName || "Medical Report";
 
-    if(reportTitle){
+    document.getElementById("reportPatientName").innerText =
+        patientName || "--";
 
-        reportTitle.innerText = reportName;
+    document.getElementById("reportDateDisplay").innerText =
+        reportDate || "--";
 
-    }
+    document.getElementById("reportDoctorName").innerText =
+        doctorName || "--";
 
-    if(modal){
+    document.getElementById("reportHospitalName").innerText =
+        hospitalName || "--";
 
+    if (modal) {
         modal.style.display = "flex";
-
     }
-
 }
-
 
 
 /* =====================================================

@@ -16,11 +16,9 @@ function selectRole(role) {
     const patientRole = document.getElementById("patientRole");
     const doctorRole = document.getElementById("doctorRole");
 
-    // Remove active from both
     patientRole.classList.remove("active");
     doctorRole.classList.remove("active");
 
-    // Add active to selected role
     if (role === "patient") {
         patientRole.classList.add("active");
     }
@@ -29,7 +27,6 @@ function selectRole(role) {
         doctorRole.classList.add("active");
     }
 
-    // Change Register link
     const registerLink = document.getElementById("registerLink");
 
     if (registerLink) {
@@ -81,15 +78,14 @@ if (loginForm) {
 
     loginForm.addEventListener("submit", async function (event) {
 
-        // Stop normal HTML form submission
         event.preventDefault();
 
-        // Get values
         const email =
             document.getElementById("email").value.trim();
 
         const password =
             document.getElementById("password").value;
+
 
         /* ---------------------------------------------
            Check empty fields
@@ -120,9 +116,7 @@ if (loginForm) {
                 body: JSON.stringify({
 
                     email: email,
-
                     password: password,
-
                     role: selectedRole
 
                 })
@@ -131,17 +125,37 @@ if (loginForm) {
 
 
             /* -----------------------------------------
-               Convert backend response to JSON
+               Convert response to JSON
                ----------------------------------------- */
 
             const data = await response.json();
 
 
             /* -----------------------------------------
-               Check backend response
+               Login successful
                ----------------------------------------- */
 
             if (data.success) {
+
+                // Save logged-in patient information
+                if (data.role === "patient") {
+
+                    localStorage.setItem(
+                        "patient_code",
+                        data.patient_code
+                    );
+
+                    localStorage.setItem(
+                        "patient_name",
+                        data.patient_name
+                    );
+
+                    localStorage.setItem(
+                        "patient_email",
+                        data.email
+                    );
+                }
+
 
                 alert(
                     data.message +
@@ -192,4 +206,5 @@ if (loginForm) {
         }
 
     });
+
 }

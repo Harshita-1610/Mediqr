@@ -8,12 +8,10 @@
 
     <title>MediQR - Doctor Dashboard</title>
 
-    <link rel="stylesheet" href="../assets/css/doctor-dashboard.css">
+   <link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="doctor-dashboard.css">
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    >
+   
 
 </head>
 
@@ -62,6 +60,14 @@
                 <i class="fa-solid fa-users"></i>
                 <span>Patients</span>
             </button>
+
+            <button
+    class="menu-item"
+    onclick="showSection('scanQR', this)"
+>
+    <i class="fa-solid fa-qrcode"></i>
+    <span>Scan QR</span>
+</button>
 
 
             <button
@@ -402,6 +408,155 @@
             </div>
 
         </section>
+
+
+
+        <!-- ================================================= -->
+<!-- SCAN QR -->
+<!-- ================================================= -->
+
+<section
+    id="scanQRSection"
+    class="content-section"
+>
+
+    <div class="section-card">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Scan Patient QR
+                </h2>
+
+                <p>
+                    Enter the patient QR data to view patient information.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- QR INPUT -->
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-qrcode"></i>
+
+            <input
+                type="text"
+                id="qrDataInput"
+                placeholder="Enter QR data e.g. MQ2026001"
+            >
+
+            <div style="margin-top: 20px;">
+
+    <button
+        type="button"
+        class="primary-btn"
+        onclick="startQRScanner()"
+    >
+        📷 Scan QR Using Camera
+    </button>
+
+    <div
+        id="qr-reader"
+        style="width: 100%; max-width: 400px; margin-top: 20px;"
+    ></div>
+
+</div>
+
+            <button
+                class="primary-btn"
+                type="button"
+                onclick="scanPatientQR()"
+            >
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search Patient
+            </button>
+
+        </div>
+
+
+        <!-- PATIENT RESULT -->
+
+        <div
+            id="qrPatientResult"
+            style="display: none; margin-top: 25px;"
+        >
+
+            <div class="section-card">
+
+                <h3>
+                    Patient Information
+                </h3>
+
+                <br>
+
+                <p>
+                    <strong>Patient ID:</strong>
+                    <span id="qrPatientId">--</span>
+                </p>
+
+                <p>
+                    <strong>Patient Name:</strong>
+                    <span id="qrPatientName">--</span>
+                </p>
+
+                <p>
+                    <strong>Date of Birth:</strong>
+                    <span id="qrPatientDOB">--</span>
+                </p>
+
+                <p>
+                    <strong>Gender:</strong>
+                    <span id="qrPatientGender">--</span>
+                </p>
+
+                <p>
+                    <strong>Blood Group:</strong>
+                    <span id="qrPatientBlood">--</span>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <span id="qrPatientPhone">--</span>
+                </p>
+
+                <p>
+                    <strong>Allergy:</strong>
+                    <span id="qrPatientAllergy">--</span>
+                </p>
+
+                <p>
+                    <strong>Existing Disease:</strong>
+                    <span id="qrPatientDisease">--</span>
+                </p>
+
+                <p>
+                    <strong>Emergency Contact:</strong>
+                    <span id="qrPatientEmergency">--</span>
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    <span id="qrPatientAddress">--</span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span id="qrPatientStatus">--</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 
 
@@ -1052,8 +1207,11 @@
 
 
 
-<script src="../assets/js/doctor-dashboard.js"></script>
+<!-- QR Scanner Library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<!-- Doctor Dashboard JavaScript -->
+<script src="doctor-dashboard.js"></script>
 
 </body>
-
 </html>

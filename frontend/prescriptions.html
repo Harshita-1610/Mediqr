@@ -8,7 +8,7 @@
 
 <title>Prescriptions | MediQR</title>
 
-<link rel="stylesheet" href="../assets/css/prescriptions.css">
+<link rel="stylesheet" href="prescriptions.css">
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -144,39 +144,33 @@ Print
 
 <div class="doctor-details">
 
-<div>
+    <div>
+        <p><strong>Doctor</strong></p>
+        <span id="doctorName">Loading...</span>
+    </div>
 
-<p><strong>Doctor</strong></p>
+    <div>
+        <p><strong>Hospital</strong></p>
+        <span id="hospitalName">Loading...</span>
+    </div>
 
-<span>Dr. Amit Sharma</span>
+    <div>
+        <p><strong>Prescription ID</strong></p>
+        <span id="prescriptionId">Loading...</span>
+    </div>
 
-</div>
-
-<div>
-
-<p><strong>Hospital</strong></p>
-
-<span>City Hospital</span>
-
-</div>
-
-<div>
-
-<p><strong>Prescription ID</strong></p>
-
-<span>PR-2026-001</span>
+    <div>
+        <p><strong>Date</strong></p>
+        <span id="prescriptionDate">Loading...</span>
+    </div>
 
 </div>
 
-<div>
 
-<p><strong>Date</strong></p>
-
-<span>21 July 2026</span>
 
 </div>
 
-</div>
+
 
 <!-- Medicines -->
 
@@ -206,7 +200,7 @@ Print
 
 </thead>
 
-<tbody>
+<tbody id="medicineTableBody">
 
 <tr>
 
@@ -287,27 +281,14 @@ Print
 <!-- Doctor Notes -->
 
 <div class="notes">
+    <h3>
+        <i class="fa-solid fa-notes-medical"></i>
+        Doctor Notes
+    </h3>
 
-<h3>
-
-<i class="fa-solid fa-notes-medical"></i>
-
-Doctor Notes
-
-</h3>
-
-<ul>
-
-<li>Drink plenty of water.</li>
-
-<li>Avoid oily and spicy food.</li>
-
-<li>Take medicines on time.</li>
-
-<li>Visit again after 7 days.</li>
-
-</ul>
-
+    <ul id="doctorNotes">
+        <li>Loading...</li>
+    </ul>
 </div>
 
 </div>
@@ -317,7 +298,7 @@ Doctor Notes
 
 </div>
 
-<script src="../assets/js/prescriptions.js"></script>
+<script src="prescriptions.js"></script>
 
 </body>
 

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediQR - Patient Information</title>
+
+    <link rel="stylesheet" href="scan-qr.css">
+</head>
+
+<<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>MediQR</h1>
+            <p>Patient Medical Information</p>
+        </div>
+
+        <div id="message" class="message">
+            Loading patient information...
+        </div>
+
+        <div
+            id="patientInfo"
+            class="patient-card"
+            style="display: none;"
+        >
+
+            <h2>Patient Information</h2>
+
+            <div class="info-row">
+                <strong>Patient ID</strong>
+                <span id="patientId">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Name</strong>
+                <span id="patientName">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Date of Birth</strong>
+                <span id="dob">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Gender</strong>
+                <span id="gender">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Blood Group</strong>
+                <span id="bloodGroup">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Phone</strong>
+                <span id="phone">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Allergy</strong>
+                <span id="allergy">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Existing Disease</strong>
+                <span id="disease">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Emergency Contact</strong>
+                <span id="emergency">--</span>
+            </div>
+
+            <div class="info-row">
+                <strong>Address</strong>
+                <span id="address">--</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="scan-qr.js"></script>
+
+</body>
+
+</html>

@@ -3,6 +3,46 @@
 // ======================================
 
 
+// Notification Preferences
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const medicalUpdates =
+        document.getElementById("medicalUpdates");
+
+    const prescriptionReminders =
+        document.getElementById("prescriptionReminders");
+
+    if (!medicalUpdates || !prescriptionReminders) {
+        return;
+    }
+
+    // Load saved settings
+    medicalUpdates.checked =
+        localStorage.getItem("medicalUpdates") !== "false";
+
+    prescriptionReminders.checked =
+        localStorage.getItem("prescriptionReminders") !== "false";
+
+    // Save Medical Updates setting
+    medicalUpdates.addEventListener("change", function () {
+        localStorage.setItem(
+            "medicalUpdates",
+            medicalUpdates.checked
+        );
+    });
+
+    // Save Prescription Reminders setting
+    prescriptionReminders.addEventListener("change", function () {
+        localStorage.setItem(
+            "prescriptionReminders",
+            prescriptionReminders.checked
+        );
+    });
+
+});
+
+
 // Navigation
 
 function goTo(page) {
